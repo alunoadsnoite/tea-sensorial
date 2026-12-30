@@ -14,6 +14,8 @@ Aplicativo Android offline para pessoas autistas registrarem como o ambiente as 
 
 > Status: **MVP em desenvolvimento (0.2.0)**. A base funcional já está implementada; a validação com usuários e a publicação no F-Droid são as próximas etapas.
 
+> A inclusão no F-Droid está em revisão ([MR !58946](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/58946)); o app ainda não está no catálogo.
+
 ---
 
 ## O problema
