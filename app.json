@@ -2,7 +2,7 @@
   "expo": {
     "name": "TEA Sensorial",
     "slug": "tea-sensorial",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "orientation": "default",
     "platforms": [
       "android"
@@ -10,7 +10,7 @@
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "com.teasensorial.app",
-      "versionCode": 3,
+      "versionCode": 4,
       "allowBackup": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon-foreground.png",
