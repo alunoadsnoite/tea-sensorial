@@ -69,7 +69,16 @@ export function ProfileScreen({
               emoji={helperEmoji}
               message={helperMessage}
             />
-            {profile.topHelpers.length === 0 ? (
+            <CountList
+              title={t("topCustomHelpers")}
+              items={profile.topCustomHelpers.map((item) => ({
+                ...item,
+                label: item.key,
+              }))}
+              total={profile.total}
+            />
+            {profile.topHelpers.length === 0 &&
+            profile.topCustomHelpers.length === 0 ? (
               <Text style={styles.body}>{t("noHelpers")}</Text>
             ) : null}
 
