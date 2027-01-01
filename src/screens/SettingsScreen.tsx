@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Alert,
+  KeyboardAvoidingView,
   Linking,
+  Platform,
   Pressable,
   ScrollView,
   Switch,
@@ -33,6 +35,12 @@ export function SettingsScreen({
   const [name, setName] = useState(settings.name);
   const [exportError, setExportError] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
+
+  useEffect(() => {
+    if (name.trim().slice(0, 80) === settings.name) return;
+    const timer = setTimeout(() => onChange({ name: name.trim().slice(0, 80) }), 400);
+    return () => clearTimeout(timer);
+  }, [name, onChange, settings.name]);
 
   const themeOptions: { value: ThemeMode; label: MessageKey }[] = [
     { value: "light", label: "themeLight" },
@@ -85,6 +93,10 @@ ${t("exportConfirm")}`, [
   return (
     <>
       <Header onBack={onBack} />
+      <KeyboardAvoidingView
+        style={styles.safe}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
       <ScrollView
         contentContainerStyle={styles.scroll}
         keyboardShouldPersistTaps="handled"
@@ -145,7 +157,6 @@ ${t("exportConfirm")}`, [
             accessibilityLabel={t("yourName")}
             value={name}
             onChangeText={setName}
-            onBlur={() => onChange({ name: name.trim().slice(0, 80) })}
             placeholder={t("cardNamePlaceholder")}
             placeholderTextColor={styles.caption.color}
             maxLength={80}
@@ -193,6 +204,7 @@ ${t("exportConfirm")}`, [
           </Pressable>
         </View>
       </ScrollView>
+      </KeyboardAvoidingView>
     </>
   );
 }
