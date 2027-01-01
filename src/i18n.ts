@@ -132,6 +132,11 @@ const messages = {
     'Create my accommodations card',
     'Crear mi tarjeta de adaptaciones',
   ],
+  topCustomHelpers: [
+    'Ajudas que você escreveu',
+    'Helpers you wrote',
+    'Ayudas que escribiste',
+  ],
   noHelpers: ['Ainda sem ajudas registradas.', 'No helpers logged yet.', 'Aún no hay ayudas registradas.'],
   emptyProfile: [
     'Seu perfil aparece aqui depois de alguns registros.',
