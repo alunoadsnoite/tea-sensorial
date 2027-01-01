@@ -1,0 +1,1 @@
+The keyboard no longer covers the note, the helpers you write appear in the profile and on the card, and the card name is saved while you type.
