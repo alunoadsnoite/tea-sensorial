@@ -413,7 +413,7 @@ export function CountList({
   message,
 }: {
   title: string;
-  items: { key: string; count: number }[];
+  items: { key: string; count: number; label?: string }[];
   total: number;
   emoji?: Record<string, string>;
   message?: Record<string, MessageKey>;
@@ -433,7 +433,7 @@ export function CountList({
               </Text>
             ) : null}
             <Text style={styles.countLabelText}>
-              {t(message?.[item.key] ?? (item.key as MessageKey))}
+              {item.label ?? t(message?.[item.key] ?? (item.key as MessageKey))}
             </Text>
           </View>
           <Text style={styles.countValue}>

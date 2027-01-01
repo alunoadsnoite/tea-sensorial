@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import type { Context, Helper, Sense, SensoryDetail } from "../catalog";
 import {
   contextEmoji,
@@ -170,6 +178,10 @@ export function LogScreen({
   return (
     <>
       <Header onBack={onBack} />
+      <KeyboardAvoidingView
+        style={styles.safe}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
       <ScrollView
         contentContainerStyle={styles.scroll}
         keyboardShouldPersistTaps="handled"
@@ -368,6 +380,7 @@ export function LogScreen({
           onPress={() => void handleSave()}
         />
       </ScrollView>
+      </KeyboardAvoidingView>
     </>
   );
 }

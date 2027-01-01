@@ -17,6 +17,7 @@ export interface Profile {
   topSenses: Count<Sense>[];
   topContexts: Count<Context>[];
   topHelpers: Count<Helper>[];
+  topCustomHelpers: Count<string>[];
 }
 
 function countValues<T extends string>(
@@ -60,6 +61,16 @@ export function buildProfile(events: SensoryEvent[], minimum = MIN_EVENTS): Prof
     topHelpers: countValues(
       events.flatMap((event) => event.helpers),
       helpers,
+      TOP_SIZE,
+    ),
+    // "Something else that helped" is free text, so it is counted on its own
+    // and shown next to the catalog helpers.
+    topCustomHelpers: countValues(
+      events.flatMap((event) => {
+        const custom = event.details?.customHelper.trim();
+        return custom ? [custom] : [];
+      }),
+      [],
       TOP_SIZE,
     ),
   };

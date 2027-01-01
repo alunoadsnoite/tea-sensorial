@@ -8,6 +8,7 @@ function event(
   context: SensoryEvent['context'],
   senses: SensoryEvent['senses'],
   helpers: SensoryEvent['helpers'] = [],
+  customHelper = '',
 ): SensoryEvent {
   return {
     id,
@@ -17,6 +18,9 @@ function event(
     intensity: 3,
     helpers,
     note: '',
+    details: customHelper
+      ? { options: [], custom: {}, customHelper }
+      : undefined,
   };
 }
 
@@ -76,7 +80,23 @@ test('perfil vazio é seguro e não inventa itens', () => {
     topSenses: [],
     topContexts: [],
     topHelpers: [],
+    topCustomHelpers: [],
   });
+});
+
+test('conta a ajuda escrita à mão junto das do catálogo', () => {
+  const profile = buildProfile([
+    event('1', 'home', ['sound'], [], 'colete de peso'),
+    event('2', 'home', ['sound'], ['headphones'], '  colete de peso  '),
+    event('3', 'work', ['light'], [], 'sentar perto da porta'),
+    event('4', 'work', ['light'], []),
+    event('5', 'home', ['sound'], []),
+  ]);
+
+  assert.deepEqual(profile.topCustomHelpers, [
+    { key: 'colete de peso', count: 2 },
+    { key: 'sentar perto da porta', count: 1 },
+  ]);
 });
 
 test('agrega detalhes do catálogo e aceita registros anteriores sem detalhes', () => {
