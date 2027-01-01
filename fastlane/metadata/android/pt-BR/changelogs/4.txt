@@ -1,0 +1,1 @@
+O teclado não cobre mais a anotação, as ajudas que você escreve aparecem no perfil e no cartão, e o nome do cartão é salvo enquanto você digita.
